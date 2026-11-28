@@ -1,0 +1,41 @@
+{
+  "bot_token": "YOUR_DISCORD_BOT_TOKEN_HERE",
+  "guild_id": "000000000000000000",
+  "source_index_url": "https://thienmenh.top/meo-vat-ai/",
+  "source_favicon_url": "https://thienmenh.top/favicon.svg",
+  "channels": {
+    "welcome": "0",
+    "rules": "0",
+    "role_select": "0",
+    "bot_commands": "0",
+    "general_chat": "0",
+    "ai_chat": "0",
+    "ai_qa": "0",
+    "meo_vat": "0",
+    "tin_tuc_forum": "0",
+    "viec_lam": "0",
+    "free_resources": "0",
+    "showcase": "0",
+    "member_counter": "0",
+    "level_up": "0"
+  },
+  "roles": {
+    "member": "0",
+    "king": "0",
+    "queen": "0"
+  },
+  "level_tier_roles": {
+    "1": "0",
+    "5": "0",
+    "15": "0",
+    "30": "0",
+    "50": "0"
+  },
+  "forum_tag_map": {
+    "Mô Hình & Công Cụ": "0",
+    "Ưu Đãi AI": "0",
+    "Ảnh & Video AI": "0",
+    "Nghiên Cứu & Hạ Tầng": "0",
+    "Việc Làm AI": "0"
+  }
+}
