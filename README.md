@@ -1,5 +1,7 @@
 # discord-community-sync
 
+[![CI](https://github.com/bupznguyen/discord-community-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/bupznguyen/discord-community-sync/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
+
 Automated Discord community toolkit powering **AI - Biết Gì Chỉ Nấy**:
 
 1. **`run_discord_level_bot.py`**: XP & leveling bot (chat XP, voice XP, interactive role-picker buttons, slash commands & tips lookup backed by SQLite).
