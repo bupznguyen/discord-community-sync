@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile check
+        run: python -m py_compile run_discord_level_bot.py sync_thienmenh_discord.py
+      - name: Validate config example and secret hygiene
+        run: |
+          python -c "
+          import json, pathlib, re
+          cfg = json.loads(pathlib.Path('config.example.json').read_text(encoding='utf-8'))
+          assert isinstance(cfg, dict) and len(cfg) > 0, 'config.example.json must be a non-empty JSON object'
+          token_pat = re.compile(r'[A-Za-z0-9_-]{24}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27,}')
+          for fn in ('config.example.json', 'run_discord_level_bot.py', 'sync_thienmenh_discord.py'):
+              txt = pathlib.Path(fn).read_text(encoding='utf-8')
+              assert not token_pat.search(txt), f'Potential hardcoded token in {fn}'
+          print('Config & hygiene check OK')
+          "
